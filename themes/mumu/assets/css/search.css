@@ -7,11 +7,11 @@
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 10px;
-  box-shadow: 0 15px 100px #302b1f23;
+  box-shadow: 0 15px 100px #25252b23;
   overscroll-behavior: contain;
 }
 #site-search::backdrop {
-  background: #342f293b;
+  background: #29292f3b;
   backdrop-filter: blur(3px);
 }
 .search-header,
@@ -77,7 +77,7 @@
   outline-offset: -2px;
 }
 .search-results a:hover {
-  background: #f2ece3;
+  text-decoration: underline;
 }
 .search-results small {
   display: block;

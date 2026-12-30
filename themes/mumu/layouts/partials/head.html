@@ -2,7 +2,7 @@
 {{- with .page }}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="{{ if $pond }}#393533{{ else }}#f9f5ee{{ end }}">
+<meta name="theme-color" content="#f8f8f9">
 {{- $author := .Params.author | default site.Params.author.name }}
 {{- if reflect.IsMap $author }}{{ $author = $author.name }}{{ end }}
 {{ with $author }}<meta name="author" content="{{ . }}">{{ end }}

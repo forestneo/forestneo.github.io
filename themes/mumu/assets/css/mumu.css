@@ -4,8 +4,6 @@
   --muted: #706b63;
   --quiet: #80796f;
   --link: #504941;
-  --line: #ddd6ca;
-  --wash: #eee9df;
   --gutter: clamp(22px, 5vw, 68px);
 }
 body {
@@ -13,7 +11,6 @@ body {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  background: var(--paper);
   line-height: 1.7;
 }
 h1, h2, h3, h4, h5, h6, p, ul, ol, figure {
@@ -21,9 +18,6 @@ h1, h2, h3, h4, h5, h6, p, ul, ol, figure {
 }
 h1, h2, h3, h4, h5, h6 {
   line-height: 1.4;
-}
-::selection {
-  background: #dcd5c8;
 }
 .sheet {
   width: min(912px, 100% - 2 * var(--gutter));
@@ -173,7 +167,7 @@ main.reading {
   content: "";
   height: 12px;
   width: 1px;
-  background: #cfc8bc;
+  background: var(--line);
   margin-right: 14px;
 }
 .year-picker select {
@@ -432,7 +426,8 @@ main.reading {
 }
 .markdown :not(pre) > code,
 .markdown kbd {
-  background: var(--wash);
+  box-shadow: inset 0 0 0 1px var(--line);
+  background: var(--paper);
   color: var(--ink);
   padding: 0.14em 0.36em;
   border-radius: 4px;
@@ -448,9 +443,10 @@ main.reading {
   scrollbar-color: #bfbfbf transparent;
 }
 .markdown pre {
+  border: 1px solid var(--line);
   padding: 18px 20px;
   border-radius: 6px;
-  background: var(--wash);
+  background: var(--paper);
   color: var(--ink);
   line-height: 1.72;
   white-space: pre;
@@ -473,7 +469,7 @@ main.reading {
   overflow-wrap: normal;
 }
 .markdown th {
-  background: var(--wash);
+  background: var(--paper);
   white-space: nowrap;
 }
 .math-display {

@@ -1,7 +1,4 @@
 <script src="{{ (resources.Get "js/search.js" | fingerprint).RelPermalink }}" defer></script>
-{{ if or .IsSection (eq .Kind "term") }}
-    <script src="{{ (resources.Get "js/mumu.js" | fingerprint).RelPermalink }}" defer></script>
-{{ end }}
 {{ if .IsPage }}
     {{ if .HasShortcode "img" }}
         <link rel="stylesheet" href="{{ "css/fancybox.min.css" | relURL }}">

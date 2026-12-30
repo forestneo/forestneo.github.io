@@ -1,11 +1,10 @@
 // Keep every article link in the static archive. The URL preserves the reader's
 // year and page when they follow a link, share the archive, or navigate back.
-const archive = document.querySelector(".archive");
 const picker = document.querySelector(".year-picker select");
 const pagination = document.querySelector(".pagination");
 const params = new URLSearchParams(location.search);
 const year = params.get("year") || "";
-const size = Math.max(1, Number.parseInt(archive.dataset.pageSize, 10) || 12);
+const size = Math.max(1, Number.parseInt(pagination.dataset.pageSize, 10) || 100);
 
 function archiveURL(year, page) {
   const url = new URL(location.href);
@@ -27,7 +26,7 @@ if (picker) {
 }
 
 const selectedYear = picker ? picker.value : "";
-const groups = archive.querySelectorAll(".year-group");
+const groups = document.querySelectorAll(".year-group, .topics");
 const entries = [];
 for (const group of groups) {
   group.hidden = !!selectedYear && group.dataset.year !== selectedYear;

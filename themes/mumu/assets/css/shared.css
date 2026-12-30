@@ -4,7 +4,7 @@
   --muted: #6a6a6a;
   --link: #444444;
   --line: #dedede;
-  --paper: #f9f5ee;
+  --paper: #f8f8f9;
   --serif: Georgia, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
   --gutter: clamp(20px, 3vw, 56px);
 }
@@ -17,6 +17,7 @@
   display: none !important;
 }
 body {
+  background: var(--paper);
   margin: 0;
   color: var(--ink);
   font-family:

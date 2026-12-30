@@ -6,8 +6,8 @@
   padding: 0 var(--gutter);
   gap: 0 16px;
   min-height: 56px;
-  background: var(--charcoal);
-  color: #e0e0e0;
+  background: var(--paper);
+  color: var(--pond-muted);
   font-size: 13px;
   letter-spacing: 0.1em;
 }
@@ -24,11 +24,11 @@
 .masthead .brand {
   font-size: 15px;
   letter-spacing: 0.15em;
-  color: #f3f3f3;
+  color: var(--pond-ink);
 }
 .masthead a:hover,
 .masthead nav a[aria-current] {
-  color: #fafafa;
+  color: var(--ink);
 }
 .masthead nav a[aria-current]::after {
   content: "";
@@ -37,7 +37,7 @@
   left: 0;
   right: 0.1em;
   height: 1px;
-  background: #d8d8d8;
+  background: currentColor;
 }
 @media (max-width: 560px) {
   .masthead {
@@ -66,7 +66,6 @@
 
 #quiet-pond {
   color: var(--pond-ink);
-  --pond-water: #f0e9df;
   --pond-deep: #989898;
   --pond-ink: #3c3732;
   --pond-muted: #5c5c5c;
@@ -84,9 +83,7 @@
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background:
-    radial-gradient(ellipse at 30% 15%, #fcf9f4bb, transparent 65%),
-    radial-gradient(ellipse at 90% 85%, #90816e26, transparent 62%), var(--pond-water);
+  background: var(--paper);
 }
 .pond-canvas {
   position: absolute;
