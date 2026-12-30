@@ -1,0 +1,17 @@
+{{- $items := slice -}}
+{{- $pages := where site.RegularPages "Section" "in" (slice "posts" "memories") -}}
+{{- range $pages.ByDate.Reverse -}}
+    {{- $tags := slice -}}
+    {{- range .GetTerms "tags" -}}
+        {{- $tags = $tags | append .Title -}}
+    {{- end -}}
+    {{- $items = $items | append (dict
+        "title" .Title
+        "url" .RelPermalink
+        "date" (.Date.Format "2006.01.02")
+        "section" (partial "title.html" .CurrentSection)
+        "tags" $tags
+    ) -}}
+{{- end -}}
+{{- $index := resources.FromString "search.json" ($items | jsonify) | fingerprint -}}
+{{- return $index.RelPermalink -}}

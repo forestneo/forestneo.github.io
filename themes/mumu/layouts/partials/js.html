@@ -1,0 +1,14 @@
+<script src="{{ (resources.Get "js/search.js" | fingerprint).RelPermalink }}" defer></script>
+{{ if or .IsSection (eq .Kind "term") }}
+    <script src="{{ (resources.Get "js/mumu.js" | fingerprint).RelPermalink }}" defer></script>
+{{ end }}
+{{ if .IsPage }}
+    {{ if .HasShortcode "img" }}
+        <link rel="stylesheet" href="{{ "css/fancybox.min.css" | relURL }}">
+        <script src="{{ "js/jquery-3.5.1.min.js" | relURL }}" defer></script>
+        <script src="{{ "js/fancybox.min.js" | relURL }}" defer></script>
+    {{ end }}
+    {{ if and site.Params.enableMathJax (or (strings.Contains .Content "\\(") (strings.Contains .Content "\\[") (strings.Contains .Content "$")) }}
+        {{ partial "mathjax.html" . }}
+    {{ end }}
+{{ end }}

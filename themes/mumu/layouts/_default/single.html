@@ -1,0 +1,53 @@
+{{ define "main" }}
+    {{ if eq .RelPermalink ("about/" | relURL) }}
+    <article class="about">
+        <img class="shoal" src="{{ (resources.Get "images/pond.svg" | fingerprint).RelPermalink }}" alt="" width="288" height="150">
+        {{ $author := site.Params.author.name }}
+        {{ if reflect.IsMap $author }}{{ $author = $author.name }}{{ end }}
+        <h1>{{ $author | default site.Title }}</h1>
+        <div class="markdown">{{ .Content }}</div>
+        {{ with site.Params.subtitle }}<p class="motto">{{ . }}</p>{{ end }}
+        <div class="about-links">
+            {{ range site.Menus.main }}
+                {{ if eq .Identifier "blog" }}
+                <a href="{{ .URL | relURL }}">翻翻{{ .Name }} ↗</a>
+                {{ else if eq .Identifier "beautiful" }}
+                <a href="{{ .URL | relURL }}">读读{{ .Name }} ↗</a>
+                {{ end }}
+            {{ end }}
+        </div>
+    </article>
+    {{ else }}
+    <article class="{{ .Section }}">
+        <header class="article-title">
+            {{ with .CurrentSection }}
+                <a class="back" href="{{ .RelPermalink }}">← {{ partial "title.html" . }}</a>
+            {{ end }}
+            <h1{{ if gt (strings.RuneCount .Title) 38 }} class="long-title"{{ end }}>{{ .Title }}</h1>
+            <div class="meta">
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+                {{ range .GetTerms "tags" }}<a href="{{ .RelPermalink }}"># {{ .Title }}</a>{{ end }}
+            </div>
+        </header>
+        {{ $toc := .Fragments.ToHTML 1 2 false }}
+        {{ if ge (len (findRE "<a " $toc 2)) 2 }}
+        <details class="toc">
+            <summary>本文目录</summary>
+            {{ $toc | safeHTML }}
+        </details>
+        {{ end }}
+        <div class="markdown">{{ .Content }}</div>
+        {{ if or .PrevInSection .NextInSection }}
+        <nav class="neighbors" aria-label="同栏文章">
+            {{ with .PrevInSection }}<a href="{{ .RelPermalink }}" rel="prev"><span>← 上一篇</span>{{ .Title }}</a>{{ end }}
+            {{ with .NextInSection }}<a href="{{ .RelPermalink }}" rel="next"><span>下一篇 →</span>{{ .Title }}</a>{{ end }}
+        </nav>
+        {{ end }}
+        {{ if site.Params.valine.enable }}
+            {{ partial "comments.html" . }}
+        {{ else }}
+            {{ template "_internal/disqus.html" . }}
+        {{ end }}
+    </article>
+    {{ end }}
+{{ end }}

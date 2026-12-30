@@ -1,0 +1,18 @@
+{{- $section := .Section -}}
+{{- $home := and .IsHome (eq .Paginator.PageNumber 1) -}}
+{{- if and .IsHome (not $home) }}{{ $section = "posts" }}{{ end -}}
+{{- if eq .RelPermalink ("about/" | relURL) }}{{ $section = "about" }}{{ end -}}
+{{- if eq $section "categories" }}{{ $section = "tags" }}{{ end -}}
+<header class="masthead{{ if not $home }} sheet{{ end }}">
+    <a class="brand" href="{{ site.Home.RelPermalink }}"{{ if $home }} aria-current="page"{{ end }}>
+        {{ site.Title }}
+    </a>
+    <nav aria-label="主导航">
+        {{ range site.Menus.main }}
+            {{ if ne .Identifier "home" }}
+                <a href="{{ .URL | relURL }}"{{ if eq (strings.Trim .URL "/") $section }} aria-current="page"{{ end }}>{{ .Name }}</a>
+            {{ end }}
+        {{ end }}
+        {{ if not $home }}{{ partial "search.html" . }}{{ end }}
+    </nav>
+</header>

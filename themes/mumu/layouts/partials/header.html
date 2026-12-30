@@ -1,0 +1,25 @@
+{{- $page := .page -}}
+{{- $title := partial "title.html" $page -}}
+{{- $labels := dict "posts" "Notes" "memories" "Journal" "tags" "Tags" "categories" "Categories" -}}
+{{- $label := index $labels $page.Section -}}
+{{- if $page.IsHome }}{{ $label = "Notes" }}{{ end -}}
+{{- if eq $page.Kind "term" }}
+    {{- $label = "" -}}
+    {{- $title = printf "# %s" $title -}}
+    {{- with site.GetPage $page.Section }}
+    <a class="back all-terms" href="{{ .RelPermalink }}">← 全部{{ partial "title.html" . }}</a>
+    {{ end -}}
+{{ end -}}
+<header class="section-title{{ if gt (strings.RuneCount $title) 6 }} long-title{{ end }}">
+    <div>
+        <div class="section-name">
+            <h1>{{ $title }}</h1>
+            {{ with $label }}<i lang="en">{{ . }}</i>{{ end }}
+        </div>
+        <div class="index-tools">
+            <span><span data-total>{{ .count }}</span> {{ .unit | default "篇" }}</span>
+            {{ with .groups }}{{ partial "filter.html" . }}{{ end }}
+        </div>
+    </div>
+    <img class="shore" src="{{ (resources.Get "images/shore.svg" | fingerprint).RelPermalink }}" alt="" width="380" height="148">
+</header>

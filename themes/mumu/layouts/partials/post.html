@@ -1,0 +1,15 @@
+{{ range .Pages }}
+<article class="excerpt">
+    <div class="meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+        {{ range .GetTerms "tags" }}<a href="{{ .RelPermalink }}"># {{ .Title }}</a>{{ end }}
+    </div>
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    {{ if site.Params.enableSummary }}<p>{{ .Summary | plainify | htmlUnescape | truncate 140 }}</p>{{ end }}
+</article>
+{{ end }}
+<nav class="pagination" aria-label="翻页">
+    {{ with .Prev }}<a href="{{ .URL }}" rel="prev">← 上一页</a>{{ end }}
+    <span>{{ .PageNumber }} / {{ .TotalPages }}</span>
+    {{ with .Next }}<a href="{{ .URL }}" rel="next">下一页 →</a>{{ end }}
+</nav>

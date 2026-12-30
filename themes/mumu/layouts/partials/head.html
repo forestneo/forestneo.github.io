@@ -1,0 +1,31 @@
+{{- $pond := .pond -}}
+{{- with .page }}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="{{ if $pond }}#393533{{ else }}#f9f5ee{{ end }}">
+{{- $author := .Params.author | default site.Params.author.name }}
+{{- if reflect.IsMap $author }}{{ $author = $author.name }}{{ end }}
+{{ with $author }}<meta name="author" content="{{ . }}">{{ end }}
+{{ if $pond }}
+<title>{{ site.Title }}{{ with site.Params.subtitle }} ｜ {{ . }}{{ end }}</title>
+{{ else }}
+<title>{{ partial "title.html" . }}{{ if .IsHome }} · 第 {{ .Paginator.PageNumber }} 页{{ end }} ｜ {{ site.Title }}</title>
+{{ end }}
+{{- $description := .Description | default site.Params.description }}
+{{- if and .IsPage (not .Description) }}{{ $description = .Summary | plainify | htmlUnescape | truncate 160 }}{{ end }}
+{{ with $description }}<meta name="description" content="{{ . }}">{{ end }}
+{{ with .Keywords | default site.Params.keywords }}<meta name="keywords" content="{{ delimit . ", " }}">{{ end }}
+{{ with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">
+{{ end }}
+<link rel="icon" href="{{ (resources.Get "images/fish.svg" | fingerprint).RelPermalink }}" type="image/svg+xml">
+{{ $styles := slice "css/shared.css" (cond $pond "css/pond.css" "css/mumu.css") }}
+{{ if not $pond }}{{ $styles = $styles | append "css/search.css" }}{{ end }}
+{{ if .IsPage }}{{ $styles = $styles | append "css/highlight.css" }}{{ end }}
+{{ range $styles }}
+<link rel="stylesheet" href="{{ (resources.Get . | minify | fingerprint).RelPermalink }}">
+{{ end }}
+{{ range site.Params.customCSS }}
+<link rel="stylesheet" href="{{ printf "css/%s" . | relURL }}">
+{{ end }}
+{{ end -}}

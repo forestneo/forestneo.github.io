@@ -1,0 +1,4 @@
+{{ define "main" }}
+    {{ partial "header.html" (dict "page" . "count" .Paginator.TotalNumberOfElements) }}
+    {{ partial "post.html" .Paginator }}
+{{ end }}

@@ -1,0 +1,14 @@
+{{- $title := .Title -}}
+{{- if .IsHome -}}
+    {{- $title = "笔记" -}}
+{{- else if eq .Kind "404" -}}
+    {{- $title = "找不到页面" -}}
+{{- else if .IsSection -}}
+    {{- $path := .RelPermalink -}}
+    {{- range site.Menus.main -}}
+        {{- if eq (.URL | relURL) $path }}{{ $title = .Name }}{{ end -}}
+    {{- end -}}
+{{- else if eq .Kind "taxonomy" -}}
+    {{- $title = cond (eq .Section "tags") "标签" "分类" -}}
+{{- end -}}
+{{- return $title -}}

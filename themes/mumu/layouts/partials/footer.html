@@ -1,0 +1,14 @@
+{{- $author := site.Params.author.name -}}
+{{- if reflect.IsMap $author }}{{ $author = $author.name }}{{ end -}}
+<footer class="colophon sheet">
+    <span>© {{ now.Year }} <i>{{ $author | default site.Title }}</i></span>
+    <div>
+        {{- range $name, $url := site.Params.social -}}
+            {{- if or (hasPrefix $url "https://") (hasPrefix $url "http://") }}
+                <a href="{{ $url }}">{{ $name }}</a>
+            {{- end }}
+        {{- end }}
+        {{ with site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}" aria-label="订阅 RSS">RSS ↗</a>{{ end }}
+        <a href="#top">回到顶部 ↑</a>
+    </div>
+</footer>

@@ -1,0 +1,14 @@
+{{ define "main" }}
+    {{ $terms := .Data.Terms.ByCount }}
+    {{ partial "header.html" (dict "page" . "count" (len $terms) "unit" "个") }}
+    <ul class="entries topics">
+        {{ range $terms }}
+        <li>
+            <a href="{{ .Page.RelPermalink }}">
+                <span>{{ .Page.Title }}</span>
+                <span class="count">{{ .Count }}</span>
+            </a>
+        </li>
+        {{ end }}
+    </ul>
+{{ end }}

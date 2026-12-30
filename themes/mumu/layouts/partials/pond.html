@@ -1,0 +1,28 @@
+<div id="quiet-pond">
+    <canvas class="pond-canvas" aria-hidden="true"></canvas>
+    {{ partial "nav.html" . }}
+    <main class="pond-copy">
+        <p class="pond-kicker" lang="en">THINK SLOWLY. BUILD SOMETHING.</p>
+        <h1 lang="en">a quiet corner.</h1>
+        <p class="pond-intro">写代码，做实验，也记下一些沿途的想法。</p>
+        <div class="pond-prose">
+            <p>这里放着一些<a href="{{ "posts/" | relURL }}">技术笔记</a>、<a href="{{ "memories/" | relURL }}">日常随笔</a>，<br class="pond-desktop-break">和偶尔冒出来、还没想明白的新点子。</p>
+            <p>喜欢把复杂的问题慢慢拆开，<br>把零散的经验连成可以复用的东西。</p>
+            <p><span>保持好奇。动手试试。</span><span>给想法一点生长的时间。</span></p>
+        </div>
+        <div class="pond-text-links">
+            <a href="{{ "posts/" | relURL }}">翻翻笔记 ↗</a>
+            <a href="{{ "memories/" | relURL }}">读读随笔 ↗</a>
+            <a href="{{ "about/" | relURL }}">关于我 ↗</a>
+        </div>
+    </main>
+    <footer class="pond-footer">
+        <span>慢慢游，也慢慢想。</span>
+        <div class="pond-controls" hidden>
+            <span class="pond-hint">移动鼠标引鱼 · 点击水面喂食</span>
+            <span class="pond-touch-hint">轻触水面喂食</span>
+            <button type="button" class="pond-pause">暂停动效</button>
+        </div>
+    </footer>
+</div>
+<script src="{{ (resources.Get "js/pond.js" | fingerprint).RelPermalink }}" defer></script>

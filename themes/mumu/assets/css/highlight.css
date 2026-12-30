@@ -1,0 +1,40 @@
+/* Use weight and italics to distinguish tokens on a neutral grey background. */
+.chroma :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .ow, .nt) {
+  color: #303030;
+  font-weight: 700;
+}
+.chroma :is(.m, .mb, .mf, .mh, .mi, .il, .mo, .o) {
+  color: #595959;
+}
+.chroma :is(.na, .nc, .nd, .nf, .fm, .nb, .bp) {
+  color: #414141;
+  font-weight: 600;
+}
+.chroma :is(.s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss) {
+  color: #575757;
+}
+.chroma :is(.c, .ch, .cm, .cp, .cpf, .c1, .cs) {
+  color: #666666;
+  font-style: italic;
+}
+.chroma .err {
+  text-decoration: underline dotted;
+}
+.chroma .gd {
+  text-decoration: line-through;
+}
+.chroma .gi {
+  text-decoration: underline;
+}
+.chroma .hl {
+  background: #dddddd;
+}
+.chroma :is(.ln, .lnt) {
+  color: #666666;
+  user-select: none;
+  margin-right: 1.2em;
+}
+.chroma .lntd {
+  border: 0;
+  padding: 0;
+}

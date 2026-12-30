@@ -1,0 +1,8 @@
+{{ define "main" }}
+    <div class="about">
+        <img class="shoal" src="{{ (resources.Get "images/pond.svg" | fingerprint).RelPermalink }}" alt="" width="288" height="150">
+        <h1>404</h1>
+        <p>{{ site.Params.title404 | default "没有找到这个页面。" }}</p>
+        <div class="about-links"><a href="{{ site.Home.RelPermalink }}">← 回到首页</a></div>
+    </div>
+{{ end }}
