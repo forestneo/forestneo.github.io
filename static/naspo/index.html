@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>帮助与支持 · Naspo</title>
+  <meta name="description" content="了解如何在 Naspo 中整理 iPhone 和群晖照片、管理本地缓存、恢复购买或联系支持。">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body id="top">
+<header>
+  <a class="brand" href="index.html"><span class="bays" aria-hidden="true"></span>Naspo</a>
+  <nav aria-label="网站导航">
+    <a href="index.html" aria-current="page">帮助与支持</a>
+    <a href="privacy.html">隐私政策</a>
+  </nav>
+</header>
+<main>
+  <h1>帮助与支持</h1>
+  <p class="lead">第一次整理？先在「设备」里将「默认相册」设为「示例图库」，试试下滑保留、上滑进入删除流程。示例操作不会影响你的照片，也不占免费额度。</p>
+  <div class="jump">
+    <a href="#library">图库与删除</a>
+    <a href="#nas">连接与缓存</a>
+    <a href="#purchase">额度与购买</a>
+    <a href="#contact">联系支持</a>
+  </div>
+
+  <h2 id="library">图库与删除</h2>
+  <details>
+    <summary>怎样使用 iPhone 相册？为什么只看到部分照片？</summary>
+    <p>选「设备」里的「默认相册」，切换到「iPhone 相册」。在系统授权界面选取允许访问的照片。若已限制访问，可到 iPhone「设置」中找到 Naspo，调整照片权限。未下载的 iCloud 原件可能需要联网。</p>
+    <p>「整理」只处理静态照片。要查看照片和视频，请打开「照片」。再次轻点底部「照片」会回到顶部，最多加载一页更早的内容。双击可回到最新一张。</p>
+  </details>
+  <details>
+    <summary>标为待删会立刻删除吗？</summary>
+    <p>「单张确认」模式下，上滑会进入删除确认，取消后不会扣除这次免费额度。已核对的联删配对可能直接显示系统确认。「批量标记」模式下，上滑只会做标记。点「完成」后请检查待删清单，取消勾选想保留的照片，再看清底部红色按钮列出的删除范围。</p>
+    <p><strong>若只从群晖删除，点清单底部的删除按钮就会执行。</strong>涉及 iPhone 照片时，系统还会请求确认。启用 iCloud 照片后，删除会同步到其他设备。请先备份重要原件。</p>
+  </details>
+  <details>
+    <summary>为什么群晖相册显示「仅浏览」？联删如何控制？</summary>
+    <p>新连接默认仅浏览。在「设备」的「我的 NAS」中点设备旁的「…」，选择「绑定 iPhone 相册」。一次只能绑定一个连接，只有已绑定的个人空间支持整理。共享空间始终仅供浏览。</p>
+    <p>在该个人空间下，打开「设备」里的「NAS 删除设置」可控制「联删 iPhone 照片和视频」。默认关闭。开启后请逐项核对两端照片和删除范围，相似的照片有可能被误认。只想删 NAS 的内容时，请先关闭联删。</p>
+  </details>
+
+  <h2 id="nas">连接与缓存</h2>
+  <details>
+    <summary>怎样添加群晖？登录失败怎么办？</summary>
+    <p>在「设备」点「添加群晖 NAS」，填写名称、DSM 的 HTTPS 地址或 QuickConnect ID，以及 DSM 登录信息。使用国际站时填写 <code>quickconnect.to/你的ID</code>。启用双重验证时，请输入当前动态验证码。</p>
+    <p>确认手机能访问 NAS、证书受系统信任、账号有 Synology Photos 权限。局域网连接还需检查系统中的 Naspo 本地网络权限。切换网络后可点「我的 NAS」中对应的「…」，选择「重新登录」。</p>
+  </details>
+  <details>
+    <summary>为什么重开相册仍会联网？如何清理缓存？</summary>
+    <p>照片列表、缩略图和高清预览分别缓存。重开相册时可能需要重新登录。首页列表超过 5 分钟会先显示已有内容，再联网检查更新。首次打开大图、图片版本改变或系统释放缓存后，也可能需要下载。</p>
+    <p>在「设备」点「管理本地缓存」，查看所有 NAS 在这台 iPhone 上各类缓存的占用。选中一项或多项，点「清理所选缓存」并确认。原图、连接设置、整理记录和匹配索引都会保留。</p>
+  </details>
+
+  <h2 id="purchase">额度与购买</h2>
+  <details>
+    <summary>免费整理 200 张怎么算？</summary>
+    <p>在「整理」中，首次对一张真实照片选择「保留」或「待删」时计 1 张。撤销后重做同一张不会重复计数。浏览照片、播放视频和试用示例图库都不计数。</p>
+    <p>额度累计使用，重置整理记录不会重置额度。若已开启 iCloud 钥匙串，系统可在同一 iCloud 账户的设备间同步额度记录。关闭同步或同步延迟时，各设备显示的剩余张数可能不同。</p>
+  </details>
+  <details>
+    <summary>额度用完后还可以看照片吗？</summary>
+    <p>可以。额度用完只影响在「整理」里继续标记新的真实照片。要解除张数限制，可在「设备」打开「Naspo 终身版」，查看购买页的当地价格。一次购买，无需续费。</p>
+  </details>
+  <details>
+    <summary>换手机或重新安装后，如何恢复终身版？</summary>
+    <p>请在 App Store 登录当时购买所用的 Apple 账户，联网后进入「设备」里的「Naspo 终身版」，点「恢复购买」。恢复的是购买权益，照片和整理记录需另行管理。</p>
+    <p>若仍未解锁，请查看 Apple 的<a href="https://support.apple.com/zh-cn/108096">恢复购买帮助</a>。如需退款，请按 Apple 的<a href="https://support.apple.com/zh-cn/118223">退款指引</a>提交申请。</p>
+  </details>
+
+  <h2 id="contact">联系支持</h2>
+  <p>使用问题、建议和隐私请求均可发给 Naspo 开发者 sunlin，邮箱为 <a href="mailto:350023615@qq.com">350023615@qq.com</a>。</p>
+  <p>排查故障时，请说明 Naspo 和 iOS 版本、所用图库、操作步骤及提示文字。请勿发送密码、验证码、NAS 地址、私人照片或完整收据。附图前请遮住账号和照片内容。</p>
+</main>
+<footer><span>© 2026 sunlin</span><a href="privacy.html">隐私政策</a><a href="#top">返回顶部</a></footer>
+</body>
+</html>

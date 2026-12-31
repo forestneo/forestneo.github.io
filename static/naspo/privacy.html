@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>隐私政策 · Naspo</title>
+  <meta name="description" content="了解 Naspo 如何在 iPhone 上处理图库、连接群晖、记录整理额度，以及如何控制权限和删除数据。">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body id="top">
+<header>
+  <a class="brand" href="index.html"><span class="bays" aria-hidden="true"></span>Naspo</a>
+  <nav aria-label="网站导航">
+    <a href="index.html">帮助与支持</a>
+    <a href="privacy.html" aria-current="page">隐私政策</a>
+  </nav>
+</header>
+<main>
+  <h1>隐私政策</h1>
+  <p class="byline">Naspo 由开发者 sunlin 提供。本政策自 <time datetime="2026-12-31">2026 年 12 月 31 日</time>生效。</p>
+  <p class="lead">你无需注册 Naspo 账号。照片整理和匹配在 iPhone 上完成。Naspo 不把你的照片、视频或群晖登录信息发给开发者，也不接入广告或第三方行为分析工具。</p>
+  <div class="jump">
+    <a href="#photos">图库权限</a>
+    <a href="#network">群晖连接</a>
+    <a href="#purchase">额度与购买</a>
+    <a href="#retention">保存与删除</a>
+    <a href="#rights">隐私请求</a>
+  </div>
+
+  <h2 id="photos">照片和视频</h2>
+  <p>示例图库无需读取你的照片。使用 iPhone 相册时，Naspo 会请求系统照片权限，在授权范围内读取照片、视频、相簿以及文件名、标识符、拍摄时间、尺寸、时长和文件大小等信息，用于展示时间线、整理照片和核对原件。有限访问只涵盖你选定的内容，完整匹配需要完整照片权限。</p>
+  <p>开启联删并核对两端照片时，Naspo 可能读取照片已有的拍摄位置和相机参数，在本机辅助判断是否为同一张照片。应用不请求设备实时定位，也不把这些坐标和相机参数写入匹配索引。照片和拍摄位置可能暴露私人活动，请只授权你愿意处理的内容。</p>
+  <p>保存群晖原图会将所选文件写入系统照片。查看、播放或核对原件时，系统可能从 iCloud 下载内容。删除 iPhone 照片需经系统确认。若已开启 <a href="https://support.apple.com/zh-cn/108782">iCloud 照片</a>，更改也会同步到其他设备。</p>
+
+  <h2 id="network">群晖和本地网络</h2>
+  <p>只有你添加或选用群晖连接后，Naspo 才会访问相应 NAS。设为默认相册后，启动应用时会尝试自动连接。访问局域网中的 NAS 可能需要系统的本地网络权限。</p>
+  <p>Naspo 通过 HTTPS 将 DSM 账号、密码和必要的动态验证码发送到所选登录端点。登录后使用会话凭证请求相册、文件夹、项目列表、预览、视频或原件，并按你的操作发送相关项目标识和删除请求。NAS 管理方可能保留连接与操作日志，请只连接你信任的 NAS。</p>
+  <p>若使用 QuickConnect，Naspo 可能向群晖（Synology）提交 QuickConnect ID 和 iOS 平台信息以查询连接地址。群晖可接触到请求的来源 IP 地址。地址查询不包含 DSM 密码和验证码。直连不可用时，通信可能经过群晖中继。你也可以改用可访问的 DSM HTTPS 直连地址。详见群晖的<a href="https://www.synology.cn/zh-cn/company/legal/Services_Data_Collection_Disclosure">服务数据处理政策</a>与<a href="https://www.synology.cn/zh-cn/company/legal/privacy">个人信息保护声明</a>。</p>
+  <p>群晖连接名称、地址、账号和选项保存在本机。「记住密码」默认开启，保存的密码仅存入这台 iPhone 的钥匙串，不通过 iCloud 钥匙串同步。动态验证码不会留存。你可以关闭「记住密码」并保存连接，或移除连接以删除已存密码。</p>
+
+  <h2 id="purchase">免费整理额度和购买</h2>
+  <p>在「整理」中首次对真实照片选择保留或待删时，Naspo 记录额度使用情况，用来计算免费 200 张的剩余张数，并避免撤销重做时重复计数。示例图库和单纯浏览不占用额度。</p>
+  <p>Naspo 在钥匙串中保存每张已计数照片的标识摘要。启用 iCloud 钥匙串时，系统可在同一 iCloud 账户的设备间同步这些摘要。摘要不能用来查看照片，额度记录不包含照片、视频或 NAS 密码。你可以在系统设置中管理 iCloud 钥匙串。关闭同步或同步延迟时，剩余张数可能因设备而异。重置整理记录不会重置额度，删除 App 后钥匙串记录也可能保留。</p>
+  <p>「Naspo 终身版」由 Apple 处理一次性付款。Naspo 通过 StoreKit 读取商品、交易和购买状态，用于显示价格、验证解锁和恢复购买。开发者不会收到你的银行卡号或 Apple 账户密码。有关 App Store 和 iCloud 的信息处理，请参阅 <a href="https://www.apple.com.cn/legal/privacy/szh/">Apple 隐私政策</a>。</p>
+
+  <h2 id="retention">本机记录的保存与删除</h2>
+  <ul>
+    <li><strong>浏览缓存。</strong>群晖列表、缩略图和高清预览可在重启后复用。容量达到上限或系统需要空间时可能清理。在「设备」打开「管理本地缓存」可按类别清理所有 NAS 的浏览缓存。清理缓存不会删除原件。</li>
+    <li><strong>连接与匹配。</strong>在「设备」的「我的 NAS」中点「…」可移除连接，同时清理对应的登录设置和浏览缓存。匹配索引保存两端文件信息、匹配关系和进度，没有固定到期日。解除绑定、更换登录身份或撤销完整照片权限后，应用会清理对应索引。近期核对结果另有缓存，有效期为 7 天。</li>
+    <li><strong>整理与删除。</strong>为跳过处理过的照片，Naspo 在本机保存照片标识的摘要。你可在「设备」的「整理设置」中重置所有图库的整理记录。累计删除张数和估算空间独立保留。如果出现待补删记录，其中会有文件和连接信息。可在「设备」中选择「保留本机照片，移除记录」。</li>
+    <li><strong>设备数据。</strong>播放、核对或保存原件时可能生成临时文件，使用结束后会清理。部分设置和本机记录可能随系统备份保存。若不再使用，可先移除连接，再删除 App 及其本机数据。系统相册、NAS、系统备份、钥匙串及 Apple 交易记录各自独立管理。</li>
+  </ul>
+
+  <h2 id="rights">权限、支持与隐私请求</h2>
+  <p>你可以随时在 iPhone「设置」中调整 Naspo 的照片或本地网络权限，或在应用中断开 NAS。撤销权限后，依赖该权限的功能会受限，已保存的缓存可单独清理。</p>
+  <p>如需了解、更正、复制、限制处理或删除与自己有关的信息，请写信至 <a href="mailto:350023615@qq.com">350023615@qq.com</a>。对于只保存在你设备或 NAS 上的数据，开发者无法远程访问，可协助你在本机操作。</p>
+  <p>你主动联系支持时，我们会收到你的邮箱和提供的问题描述，仅用于处理请求和必要的跟进。除法律要求保留的情形外，处理完成且无需跟进后会删除相关信息。请勿附上密码、验证码、私人照片或完整收据。</p>
+  <p>本页和支持页均未添加统计脚本。网站托管服务 GitHub Pages 会出于安全目的记录访问者的 IP 地址，详见 <a href="https://docs.github.com/zh/site-policy/privacy-policies/github-general-privacy-statement">GitHub 隐私声明</a>。打开外部链接时，相应网站会按其隐私政策处理访问请求。</p>
+  <p>本政策如有更新，将在本页标明新的生效日期。若变更影响你的重要权益，我们会另行提示，并在需要时重新征得同意。</p>
+</main>
+<footer><span>© 2026 sunlin</span><a href="index.html#contact">联系支持</a><a href="#top">返回顶部</a></footer>
+</body>
+</html>
