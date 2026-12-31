@@ -1,12 +1,15 @@
 {
   "validation": "passed",
-  "deleted_count": 33,
-  "remaining_old_articles": 87,
+  "deleted_count": 52,
+  "remaining_old_articles": 68,
+  "duplicate_essays_removed": 19,
+  "essay_redirects_verified": 19,
+  "memories_preserved": 24,
   "preserved_python": [
     "Python-一次调试装饰器中的bug记录",
     "Python-Pyspark中UDF与random同时使用时bug记录F.md"
   ],
-  "original_new_blog_posts_preserved": 11,
+  "original_new_blog_posts_preserved": 12,
   "regeneration_respects_deletions": true,
   "broken_markdown_links": 0
 }

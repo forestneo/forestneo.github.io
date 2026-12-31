@@ -16,13 +16,15 @@
 
 ## 文章清理
 
-按要求删除了 33 篇旧文章，当前保留 **87 篇**。Python 文章仅保留两篇 bug 记录；原有新版博客文章不在本次旧文章清理范围内。`deleted-articles.json` 记录了删除清单，恢复脚本会跳过这些文章。下方恢复和校验数量为清理前记录。
+首次清理删除了 33 篇旧文章，Python 文章仅保留两篇 bug 记录。随后对照「随便写写」的正文和插图，移除了技术博客中 19 篇重复的随笔。原链接通过 Hugo 的 `aliases` 跳转至对应随笔。《围城》摘抄和《收集的好句子》没有对应稿，继续保留。
+
+当前保留 **68 篇**。`deleted-articles.json` 记录了全部 52 篇已删除的文章，恢复脚本会跳过这些文章。首次恢复及校验数据为清理前记录。
 
 已遍历全部文章，清除 **45 篇**文末的公众号宣传、二维码及其分隔线，其中包括两处宣传性质的“总结”和一处单独的二维码。正文及元数据保留，明细见 `footer-cleanup.json`；恢复脚本重新生成时也会自动清除这些结尾。
 
 ## 当前 Hugo 博客兼容性
 
-本目录已放在 `content/posts/ForestNeo-markdown/`，当前保留的 87 篇文章均被 Hugo 的 `/posts/` 列表收录。现有 YAML 元数据中的标题、日期、分类和标签可以直接使用，`original_url` 等恢复信息可继续保留。
+本目录已放在 `content/posts/ForestNeo-markdown/`，当前保留的 68 篇文章均被 Hugo 的 `/posts/` 列表收录。现有 YAML 元数据中的标题、日期、分类和标签可以直接使用，`original_url` 等恢复信息可继续保留。
 
 项目 `hugo.toml` 和根目录的 `layouts/` 已添加公式保留及渲染、Markdown 文章链接转换和本地图片路径处理。README、恢复脚本和 JSON 校验报告已排除出发布内容。部署脚本的 Hugo 版本已对齐本地验证版本 **0.147.9**，旧版 0.128 无法使用此次的公式渲染模板。
 
@@ -74,26 +76,8 @@
 
 ## 全部文章
 
-### 2017（12 篇）
+### 2018（7 篇）
 
-- 2017-06-12 · [人生随笔-为什么鸡腿掉地上会让人很生气？](<articles/2017/2017-06-12-随笔-20170612-为什么鸡腿掉地上会让人很生气？.md>)
-- 2017-08-28 · [人生随笔-我与审美](<articles/2017/2017-08-28-随笔-20170828-我与审美.md>)
-- 2017-09-26 · [人生随笔-我是如何成为一个米粉的](<articles/2017/2017-09-26-随笔-20170926-我是如何成为一个米粉的.md>)
-- 2017-10-01 · [人生随笔-国庆 & 中秋](<articles/2017/2017-10-01-随笔-20171001-国庆-中秋.md>)
-- 2017-10-04 · [人生随笔-写在睡不着的夜晚](<articles/2017/2017-10-04-随笔-20171004-写在睡不着的夜晚.md>)
-- 2017-10-05 · [人生随笔-写在华科里](<articles/2017/2017-10-05-随笔-20171005-写在华科里.md>)
-- 2017-10-06 · [人生随笔-关于我（自黑篇）](<articles/2017/2017-10-06-随笔-20171006-关于我（自黑篇）.md>)
-- 2017-11-27 · [人生随笔-像个段子一样活着](<articles/2017/2017-11-27-随笔-20171127-像个段子一样活着.md>)
-- 2017-11-27 · [人生随笔-盘点那些年的活物](<articles/2017/2017-11-27-随笔-20171127-盘点那些年的活物.md>)
-- 2017-12-11 · [人生随笔-怦然心动](<articles/2017/2017-12-11-随笔-20171211-怦然心动.md>)
-- 2017-12-24 · [人生随笔-奕安的生日快乐](<articles/2017/2017-12-24-随笔-20171224-奕安的生日快乐.md>)
-- 2017-12-31 · [人生随笔-那年我十八岁](<articles/2017/2017-12-31-随笔-20171231-那年我十八岁.md>)
-
-### 2018（10 篇）
-
-- 2018-01-07 · [人生随笔-这一份小心翼翼，给你](<articles/2018/2018-01-07-随笔-20180107-这一份小心翼翼.md>)
-- 2018-04-08 · [人生随笔-怎样理解《残酷月光》](<articles/2018/2018-04-08-随笔-20180408-怎样理解《残酷月光》.md>)
-- 2018-06-26 · [人生随笔-苦涩与生活](<articles/2018/2018-06-26-随笔-20180626-苦涩与生活.md>)
 - 2018-07-22 · [DP-Differential Privacy概念介绍](<articles/2018/2018-07-22-技术扫盲-Differential-Privacy概念介绍.md>)
 - 2018-07-27 · [DP-Laplace Mechanism](<articles/2018/2018-07-27-技术扫盲-DP-Laplace-Mechanism.md>)
 - 2018-08-02 · [DP-Exponential Mechanism](<articles/2018/2018-08-02-技术扫盲-DP指数机制.md>)
@@ -102,7 +86,7 @@
 - 2018-11-05 · [论文阅读-Distance-Aware Encoding of Numerical Values for Privacy-Preserving Record Linkage](<articles/2018/2018-11-05-PAPER-Distance Aware Encoding of Numerical Values for Privacy Preserving Record Linkage.md>)
 - 2018-11-05 · [论文阅读-Privacy Preserving Triangle Counting in Large Graphs](<articles/2018/2018-11-05-PAPER-Privacy Preserving Triangle Counting in Large Graphs.md>)
 
-### 2019（20 篇）
+### 2019（18 篇）
 
 - 2019-01-02 · [论文阅读-RAPPOR：Randomized Aggregatable Privacy-Preserving Ordinal Response](<articles/2019/2019-01-02-PAPER-RAPPOR.md>)
 - 2019-01-05 · [《围城》摘抄](<articles/2019/2019-01-05-随笔-《围城》.md>)
@@ -112,10 +96,8 @@
 - 2019-03-21 · [DP-Gaussian Mechanism](<articles/2019/2019-03-21-技术扫盲-Guassian-Mechanism.md>)
 - 2019-03-25 · [论文阅读-PrivKV Key-Value Data Collection with Local Differential Privacy](<articles/2019/2019-03-25-PAPER-PrivKV Key-Value Data Collection with Local Differential Privacy.md>)
 - 2019-03-25 · [人生随笔-收集的好句子](<articles/2019/2019-03-25-随笔-收集的好句子.md>)
-- 2019-03-27 · [人生随笔-给你一个方程，与那一时自觉聪明](<articles/2019/2019-03-27-随笔-20190327-给你一个方程，与那一时自觉聪明.md>)
 - 2019-04-29 · [论文阅读-A Utility-optimized Framework for Personalized Private Histogram Estimation](<articles/2019/2019-04-29-PAPER-A Utility-optimized Framework for Personalized Private Histogram Estimation.md>)
 - 2019-06-17 · [论文阅读-Approximate multiple count in Wireless Sensor Networks](<articles/2019/2019-06-17-PAPER-Approximate multiple count in Wireless Sensor Networks.md>)
-- 2019-07-03 · [人生随笔--小时候](<articles/2019/2019-07-03-随笔-20190703-小时候.md>)
 - 2019-07-04 · [论文阅读-Private weighted histogram aggregation in crowdsourcing](<articles/2019/2019-07-04-PAPER-Private Weighted Histogram Aggregation in Crowdsourcing.md>)
 - 2019-07-17 · [论文阅读-Locally Differentially private Protocols for Frequency Estimation](<articles/2019/2019-07-17-PAPER-Locally Differentially Private Protocols for Frequency Estimation.md>)
 - 2019-09-16 · [论文阅读-The Staircase Mechanism in Differential Privacy](<articles/2019/2019-09-16-PAPER-The Staircase Mechanism in Differential Privacy.md>)
@@ -149,10 +131,9 @@
 - 2020-05-14 · [论文阅读-Hadamard Response](<articles/2020/2020-05-14-PAPER-Hadamard Response.md>)
 - 2020-06-15 · [论文阅读-TGM A Generative Mechanism for Publishing Trajectories with Differential Privacy](<articles/2020/2020-06-15-PAPER-TGM.md>)
 
-### 2021（14 篇）
+### 2021（12 篇）
 
 - 2021-08-30 · [周志华《机器学习》-02-模型评估与选择](<articles/2021/2021-08-30-ML-周志华《机器学习》-02-模型评估与选择.md>)
-- 2021-08-31 · [人生随笔-这就是老一辈的爱情吧](<articles/2021/2021-08-31-随笔-20200831-这就是老一辈的爱情吧.md>)
 - 2021-09-13 · [技术扫盲-Private Set Integration](<articles/2021/2021-09-13-技术扫盲-Private Set Integration.md>)
 - 2021-09-19 · [论文阅读-Federated Learning of Deep Networks using Model Averaging](<articles/2021/2021-09-19-PAPER-Federated Learning of Deep Networks using Model Averaging.md>)
 - 2021-10-12 · [技术扫盲-一文带你读懂纵向联邦学习中的线性回归模型](<articles/2021/2021-10-12-技术扫盲-一文带你读懂纵向联邦学习的线性回归问题.md>)
@@ -160,7 +141,6 @@
 - 2021-11-02 · [论文阅读-How to Backdoor Federated Learning](<articles/2021/2021-11-02-PAPER-How to Backdoor Federated Learning.md>)
 - 2021-11-02 · [系统配置-MdNice开发配置](<articles/2021/2021-11-02-系统配置-MdNice开发配置.md>)
 - 2021-11-09 · [系统配置-macOS各种开发环境配置](<articles/2021/2021-11-09-系统配置-macOS各种开发环境配置.md>)
-- 2021-11-11 · [人生随笔-我的小米产品](<articles/2021/2021-11-11-随笔-我的小米产品.md>)
 - 2021-11-20 · [密码学-不经意传输 Oblivious Transfer](<articles/2021/2021-11-20-技术扫盲-OT.md>)
 - 2021-11-20 · [密码学-不经意传输 Oblivious Transfer](<articles/2021/2021-11-20-技术扫盲-OT-ForestNeo.md>)
 - 2021-11-29 · [技术扫盲-树模型](<articles/2021/2021-11-29-技术扫盲-树模型.md>)
