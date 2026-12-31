@@ -20,7 +20,6 @@
 {{ end }}
 <link rel="icon" href="{{ (resources.Get "images/fish.svg" | fingerprint).RelPermalink }}" type="image/svg+xml">
 {{ $styles := slice "css/shared.css" (cond $pond "css/pond.css" "css/mumu.css") }}
-{{ if not $pond }}{{ $styles = $styles | append "css/search.css" }}{{ end }}
 {{ if .IsPage }}{{ $styles = $styles | append "css/highlight.css" }}{{ end }}
 {{ range $styles }}
 <link rel="stylesheet" href="{{ (resources.Get . | minify | fingerprint).RelPermalink }}">

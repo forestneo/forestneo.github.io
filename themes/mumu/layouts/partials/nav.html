@@ -13,6 +13,5 @@
                 <a href="{{ .URL | relURL }}"{{ if eq (strings.Trim .URL "/") $section }} aria-current="page"{{ end }}>{{ .Name }}</a>
             {{ end }}
         {{ end }}
-        {{ if not $home }}{{ partial "search.html" . }}{{ end }}
     </nav>
 </header>

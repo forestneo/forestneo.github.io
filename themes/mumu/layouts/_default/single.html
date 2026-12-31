@@ -18,6 +18,19 @@
         </div>
     </article>
     {{ else }}
+    {{ $toc := .Fragments.ToHTML 1 2 false }}
+    {{ if ge (len (findRE "<a " $toc 2)) 2 }}
+    <details class="toc">
+        <summary aria-label="本文目录">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h8"/>
+            </svg>
+            <span>本文目录</span>
+        </summary>
+        {{ $toc | safeHTML }}
+    </details>
+    <script src="{{ (resources.Get "js/toc.js" | fingerprint).RelPermalink }}" defer></script>
+    {{ end }}
     <article class="{{ .Section }}">
         <header class="article-title">
             {{ with .CurrentSection }}
@@ -29,13 +42,6 @@
                 {{ range .GetTerms "tags" }}<a href="{{ .RelPermalink }}"># {{ .Title }}</a>{{ end }}
             </div>
         </header>
-        {{ $toc := .Fragments.ToHTML 1 2 false }}
-        {{ if ge (len (findRE "<a " $toc 2)) 2 }}
-        <details class="toc">
-            <summary>本文目录</summary>
-            {{ $toc | safeHTML }}
-        </details>
-        {{ end }}
         <div class="markdown">{{ .Content }}</div>
         {{ if or .PrevInSection .NextInSection }}
         <nav class="neighbors" aria-label="同栏文章">
